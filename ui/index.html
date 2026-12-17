@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" style="background:transparent!important;color-scheme:normal">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hex-HolidayGifts</title><link rel="stylesheet" href="style.css"></head>
+<body style="background:transparent!important;color-scheme:normal">
+<main id="app" hidden style="display:none">
+  <section class="panel" aria-label="Holiday gift administration">
+    <div id="snow" aria-hidden="true"></div>
+    <header class="header"><div><div class="brand">HEX-HOLIDAYGIFTS</div><h1>Holiday Gifts</h1></div><div class="head-actions"><button id="refresh" class="secondary">Refresh</button><button id="close" class="close" aria-label="Close">×</button></div></header>
+    <nav><button id="manualTab" class="tab active">Send a gift</button><button id="autoTab" class="tab">Automatic gift presets</button></nav>
+    <div class="layout">
+      <section class="pane catalog"><h2>Inventory items</h2><input id="search" type="search" placeholder="Search item name or key…" autocomplete="off"><div class="catalog-meta" id="catalogMeta"></div><div id="catalog" class="scroll"></div><div class="pagination"><button id="prev" class="secondary">Previous</button><span id="page"></span><button id="next" class="secondary">Next</button></div></section>
+      <section class="pane editor">
+        <div id="presetControls" hidden><button id="testAll" class="secondary">Test All Presets</button><button id="autoToggle" class="secondary">Enable automatic gifts</button><div class="inline"><label for="frequency">Frequency (minutes)</label><input id="frequency" type="number" min="1" max="1440" step="1"><button id="saveFrequency" class="secondary">Save</button></div><div class="inline"><label for="preset">Automatic gift</label><button id="addPreset" class="secondary">+ New preset</button></div><select id="preset"></select><button id="deletePreset" class="secondary">Delete selected preset</button><div class="fields"><label>Gift name<input id="presetName" maxlength="64"></label><label>Relative chance<input id="weight" type="number" min="1" max="100000"></label></div><p class="hint">Relative chance is a weight, not a percentage. A weight of 20 is twice as likely as 10; equal weights give equal chances.</p></div>
+        <div class="inline"><h2>Gift contents</h2><button id="clearPackage" class="secondary">Clear</button></div>
+        <div id="package" class="scroll package"></div><p id="capacity" class="hint"></p>
+        <div id="recipientControls"><h2>Recipients</h2><div class="mode"><button id="everyone" class="active">Everyone online</button><button id="selected">Select players</button></div><p id="recipientSummary" class="hint"></p><div id="playerControls" hidden><input id="playerSearch" type="search" placeholder="Search character or server ID"><div id="players" class="scroll players"></div></div></div>
+        <div id="review" hidden><p id="reviewText"></p><div class="inline"><button id="cancelReview" class="secondary">Cancel</button><button id="confirm">Confirm delivery</button></div></div>
+        <div class="footer"><div id="status" role="status" aria-live="polite"></div><button id="submit" class="primary">Review &amp; send gift</button></div>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body></html>
